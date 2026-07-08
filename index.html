@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, My Girl! 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #ffe5ec, #ffb3c6);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #4a4a4a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 90%;
+            backdrop-filter: blur(5px);
+            z-index: 10;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .music-btn {
+            background-color: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+
+        .music-btn:hover {
+            background-color: #ff758f;
+            transform: scale(1.05);
+        }
+
+        /* Balloon Animation */
+        .balloon {
+            position: absolute;
+            bottom: -100px;
+            width: 50px;
+            height: 65px;
+            background: #ff758f;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: float up 6s infinite linear;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .balloon:nth-child(2n) { background: #ff85a1; animation-duration: 7s; animation-delay: 1s; }
+        .balloon:nth-child(3n) { background: #fbb1bd; animation-duration: 5s; animation-delay: 2s; }
+        .balloon:nth-child(4n) { background: #f7cad0; animation-duration: 8s; animation-delay: 0.5s; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-120vh) rotate(10deg); opacity: 0; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="balloon" style="left: 10%;"></div>
+    <div class="balloon" style="left: 30%;"></div>
+    <div class="balloon" style="left: 55%;"></div>
+    <div class="balloon" style="left: 75%;"></div>
+    <div class="balloon" style="left: 90%;"></div>
+
+    <div class="container">
+        <h1>Happy Birthday, My Love! 🎂✨</h1>
+        <p>ဒီနေ့မှာ ကျရောက်တဲ့ မွေးနေ့ကစပြီး မမလိုအင်ဆန္ဒတွေအကုန်ပြည့်ပါစေ။ စိတ်ချမ်းသာ ကိုယ်ကျန်းမာနဲ့ အမြဲတမ်း ပြုံးပျော်နိုင်ပါစေ မမ။ အမြဲတမ်း ဘေးနားမှာ ရှိနေပေးမှာမို့လို့ အများကြီး ချစ်တယ် 💖</p>
+        
+        <audio id="bg-music" loop>
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        </audio>
+        
+        <button class="music-btn" onclick="toggleMusic()">🎵 သီချင်းလေး နားထောင်မယ်</button>
+    </div>
+
+    <script>
+        function toggleMusic() {
+            var music = document.getElementById("bg-music");
+            var btn = document.querySelector(".music-btn");
+            if (music.paused) {
+                music.play();
+                btn.innerText = "⏸ သီချင်း ခဏပိတ်မယ်";
+            } else {
+                music.pause();
+                btn.innerText = "🎵 သီချင်းလေး နားထောင်မယ်";
+            }
+        }
+    </script>
+</body>
+</html>
